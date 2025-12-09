@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+ForwardErrorCorrection = "5e5c22fb-dcb5-4fde-a973-4ca3cc42a0c4"
+
+[sources]
+ForwardErrorCorrection = {path = ".."}
