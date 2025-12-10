@@ -1,5 +1,9 @@
 module ForwardErrorCorrection
 
-# Write your package code here.
+export gen_HammingCode, encode
+export Message, Codeword
+
+include("hamming.jl")
 
 end
+
