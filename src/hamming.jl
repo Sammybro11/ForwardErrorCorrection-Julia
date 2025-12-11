@@ -54,6 +54,7 @@ function gen_HammingCode(message_len::Int)
     # println(H_canon[1, :])
     # println(H_canon[2, :])
     # println(H_canon[3, :])
+
     # Constructing G matrix = [Iₖ | P]
     G = falses(k, n)
     # println(G)
@@ -91,4 +92,40 @@ function encode(code::HammingCode, msg::Message)::Codeword
         codeword[i] = mod_sum
     end
     return Codeword(codeword)
+end
+
+function decode(code::HammingCode, cw::Codeword)::Message
+    bits = copy(cw.bits)
+    syndrome = falses(code.r)
+    for i in 1:code.r
+        mod_sum = false
+        for j in 1:code.n
+            mod_sum ⊻= code.par_mat[i, j] & bits[j]
+        end
+        syndrome[i] = mod_sum
+    end
+    reverse!(syndrome)
+
+    # Construct Message and find Message bits
+    parity_bit = [2^i for i in 0:(code.r-1)]
+    message_bit = Int[]
+    for j in 1:code.n
+        if j ∉ parity_bit
+            push!(message_bit, j)
+        end
+    end
+    @show(syndrome)
+
+    if any(syndrome)
+        println("Found Error in Codeword")
+        # Applying recursive adding so 101 would be done as 2*(2*1 + 0) + 1
+        pos = foldl((b,a) -> 2b + a, syndrome)
+        @assert (pos >= 1 && pos <= code.n)
+        println("Flipping bit at position: ", pos)
+        bits[pos] ⊻= true
+    end
+
+    msg = bits[message_bit]
+
+    return Message(msg)
 end

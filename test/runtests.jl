@@ -1,33 +1,49 @@
 using ForwardErrorCorrection
 using Test
 
+# In Julia 2 Structs are equal only if they occupy same memory
+# So we define a new rule which explains how to use == 
+import Base: ==
+==(a::Message, b::Message) = a.bits == b.bits
+==(a::Codeword, b::Codeword) = a.bits == b.bits
+
 @testset "H matrix construction" begin
     code = gen_HammingCode(4)    # Hamming(7,4)
-    println("Worked created Code")
-    H = code.par_mat
 
     # Basic structural tests
-    @test size(H) == (code.r, code.n)
+    @test size(code.par_mat) == (code.r, code.n)
+    @test size(code.gen_mat) == (code.k, code.n)
 
     # H[ :, j ] is binary representation of j
-    @test H[:,1] == BitVector([1,0,0])
-    @test H[:,2] == BitVector([0,1,0])
-    @test H[:,3] == BitVector([1,1,0])
+    @test code.par_mat[:,1] == BitVector([1,0,0])
+    @test code.par_mat[:,3] == BitVector([1,1,0])
 end
 
-@testset "Encode Tests" begin
+@testset "Encode and Decode Tests" begin
     code = gen_HammingCode(4)
     msg  = Message(BitVector([1,0,1,1]))
+    cw = encode(code, msg)
 
-    cw = encode(code, msg).bits
+    @test cw.bits == BitVector([0,1,1,0,0,1,1])
 
-    # known Hamming(7,4) output for message 1011 is 0110011
-    @test cw == BitVector([0,1,1,0,0,1,1])
+    #decode
+    cw.bits[4] ⊻= true
+    output = decode(code, cw)
+
+    @test output == msg
+
+    # Part 2
     code_2 = gen_HammingCode(11)
     msg_2 = Message(BitVector([1,0,1,1,1,0,1,1,1,0,1]))
+    cw_2 = encode(code_2, msg_2)
 
-    cw = encode(code_2, msg_2).bits
+    @test cw_2.bits == BitVector([0,1,1,1,0,1,1,1,1,0,1,1,1,0,1])
 
-    @test cw == BitVector([0,1,1,1,0,1,1,1,1,0,1,1,1,0,1])
+    #decode
+    cw_2.bits[7] ⊻= true
+    output_2 = decode(code_2, cw_2)
+
+    @test output_2 == msg_2
 end
+
 
