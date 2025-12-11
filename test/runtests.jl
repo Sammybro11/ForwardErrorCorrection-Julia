@@ -1,4 +1,4 @@
-using ForwardErrorCorrection
+using ForwardErrorCorrection.Hamming
 using Test
 
 # In Julia 2 Structs are equal only if they occupy same memory
@@ -7,7 +7,7 @@ import Base: ==
 ==(a::Message, b::Message) = a.bits == b.bits
 ==(a::Codeword, b::Codeword) = a.bits == b.bits
 
-@testset "H matrix construction" begin
+@testset "Matrix Construction" begin
     code = gen_HammingCode(4)    # Hamming(7,4)
 
     # Basic structural tests

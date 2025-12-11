@@ -1,3 +1,8 @@
+module Hamming
+
+export Message, Codeword
+export encode, decode, gen_HammingCode
+
 struct HammingCode
     n::Int
     k::Int
@@ -114,18 +119,20 @@ function decode(code::HammingCode, cw::Codeword)::Message
             push!(message_bit, j)
         end
     end
-    @show(syndrome)
+    # @show(syndrome)
 
     if any(syndrome)
-        println("Found Error in Codeword")
+        # println("Found Error in Codeword")
         # Applying recursive adding so 101 would be done as 2*(2*1 + 0) + 1
         pos = foldl((b,a) -> 2b + a, syndrome)
         @assert (pos >= 1 && pos <= code.n)
-        println("Flipping bit at position: ", pos)
+        # println("Flipping bit at position: ", pos)
         bits[pos] ⊻= true
     end
 
     msg = bits[message_bit]
 
     return Message(msg)
+end
+
 end

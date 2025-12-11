@@ -6,9 +6,9 @@ DocMeta.setdocmeta!(ForwardErrorCorrection, :DocTestSetup, :(using ForwardErrorC
 makedocs(;
     modules=[ForwardErrorCorrection],
     authors="Sammybro11",
-    sitename="ForwardErrorCorrection.jl",
+    sitename="ForwardErrorCorrection-Julia",
     format=Documenter.HTML(;
-        canonical="https://Sammybro11.github.io/ForwardErrorCorrection.jl",
+        canonical="https://Sammybro11.github.io/ForwardErrorCorrection-Julia",
         edit_link="main",
         assets=String[],
     ),
@@ -18,6 +18,6 @@ makedocs(;
 )
 
 deploydocs(;
-    repo="github.com/Sammybro11/ForwardErrorCorrection.jl",
+    repo="github.com/Sammybro11/ForwardErrorCorrection-Julia",
     devbranch="main",
 )
